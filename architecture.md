@@ -1,4 +1,4 @@
-# NEX Readers Club — Architecture & Design
+# New Book Club — Architecture & Design
 
 ## Product architecture
 
@@ -18,7 +18,7 @@ The confirmed brief asks for a clear purple brand cue and an encouraging youth c
 - **Typography system:** `DM Sans` for English UI and body, `Cairo` for Arabic with a comfortably open line height. Use a bold display face for hero statements, compact uppercase-style eyebrow labels only in English.
 - **Brand essence:** A welcoming online reading circle for young people in Egypt who want to read consistently, think critically, and grow together. Personality: curious, warm, thoughtful.
 - **Brand voice:** Inviting and specific; never imply prior reading experience is required. Example lines: “A chapter at a time. A better conversation every week.” / “مش لازم تكون قارئ محترف—ابدأ من صفحة.”
-- **Wordmark & logo:** A CSS-rendered book-spine monogram shaped like an N, paired with the NEX Readers Club wordmark; do not imitate an official NEX logo not supplied by the user.
+- **Wordmark & logo:** A CSS-rendered open-book monogram paired with the New Book Club wordmark; NEX Egypt remains the parent organization, and no unsupplied official NEX logo is imitated.
 
 ## Key page sections
 

@@ -53,7 +53,7 @@ const content = {
     ],
     aboutKicker: "A club, not a checklist",
     aboutTitle: "A little reading can open up a bigger world.",
-    aboutBody: "NEX Readers Club brings young people together around books—not to race through pages, but to notice, question, share, and grow. Whether you read every day or are choosing your very first book, there’s room for you here.",
+    aboutBody: "New Book Club brings young people together around books—not to race through pages, but to notice, question, share, and grow. Whether you read every day or are choosing your very first book, there’s room for you here.",
     values: [
       { title: "Build a reading habit", body: "Small, steady pages. A shared rhythm that makes it easier to keep going." },
       { title: "Think beyond the page", body: "Explore ideas, challenge assumptions, and practise critical thinking together." },
@@ -161,7 +161,7 @@ const content = {
     ],
     aboutKicker: "نادي مش قائمة مهام",
     aboutTitle: "شوية قراءة ممكن يفتحوا عالم أكبر.",
-    aboutBody: "NEX Readers Club بيجمع الشباب حوالين الكتب—مش علشان نخلص صفحات بسرعة، لكن علشان نلاحظ ونسأل ونشارك ونتطور. سواء بتقرأ كل يوم أو لسه هتختار أول كتاب، مكانك معانا.",
+    aboutBody: "New Book Club بيجمع الشباب حوالين الكتب—مش علشان نخلص صفحات بسرعة، لكن علشان نلاحظ ونسأل ونشارك ونتطور. سواء بتقرأ كل يوم أو لسه هتختار أول كتاب، مكانك معانا.",
     values: [
       { title: "ابني عادة قراءة", body: "صفحات بسيطة بانتظام. وإيقاع مشترك يسهّل إنك تكمل." },
       { title: "فكّر أبعد من الصفحة", body: "اكتشف أفكار جديدة، راجع افتراضاتك، ودرّب تفكيرك النقدي معانا." },
@@ -299,9 +299,9 @@ export default function Home() {
       </div>
 
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="NEX Readers Club home" onClick={closeMenu}>
+        <a className="brand" href="#top" aria-label="New Book Club home" onClick={closeMenu}>
           <BrandMark />
-          <span className="brand-text"><strong>NEX</strong><span>READERS CLUB</span></span>
+          <span className="brand-text"><strong>NEW</strong><span>BOOK CLUB</span></span>
         </a>
         <nav className={`main-nav ${menuOpen ? "nav-open" : ""}`} aria-label={isArabic ? "التنقل الرئيسي" : "Main navigation"}>
           {t.nav.map((item, index) => {
@@ -335,7 +335,7 @@ export default function Home() {
           <div className="hero-visual" aria-label={t.heroImageAlt}>
             <div className="hero-visual-wash" />
             <img src="/manus-storage/public/async-images/PycyoeR2poW6LHFk0Xb5Sg/image-1.webp" alt={t.heroImageAlt} />
-            <div className="image-stamp"><span className="stamp-small">NEX</span><span>READ<br />TOGETHER</span><span className="stamp-asterisk">✳</span></div>
+            <div className="image-stamp"><span className="stamp-small">NEX EGYPT</span><span>BOOK<br />CLUB</span><span className="stamp-asterisk">✳</span></div>
             <div className="floating-note"><Quote size={17} /><span>{isArabic ? "كل كتاب يفتح باب." : "Every book opens a door."}</span></div>
             <div className="hero-visual-caption"><span>01 / 04</span><span>{isArabic ? "فصل جديد كل شهر" : "A new chapter, every month"}</span></div>
           </div>
@@ -441,10 +441,10 @@ export default function Home() {
       </main>
 
       <footer className="site-footer section-wrap">
-        <a className="brand footer-brand" href="#top"><BrandMark /><span className="brand-text"><strong>NEX</strong><span>READERS CLUB</span></span></a>
+        <a className="brand footer-brand" href="#top"><BrandMark /><span className="brand-text"><strong>NEW</strong><span>BOOK CLUB</span></span></a>
         <div className="footer-center"><p>{t.footerLine}</p><strong>{t.footerNote}</strong></div>
         <a className="back-top" href="#top">{t.backTop}<ArrowUpLeft size={16} className={isArabic ? "" : "flip-arrow"} /></a>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} NEX Egypt · NEX Readers Club</span><span>{isArabic ? "فصل جديد، كل يوم." : "A new chapter, every day."}</span></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} NEX Egypt · New Book Club</span><span>{isArabic ? "فصل جديد، كل يوم." : "A new chapter, every day."}</span></div>
       </footer>
     </div>
   );

@@ -1,8 +1,8 @@
-# Requirements — NEX Readers Club
+# Requirements — New Book Club
 
 ## Product goal
 
-Build a responsive public landing site introducing NEX Readers Club, an online youth reading community under NEX Egypt, with the positioning “Read More. Think Deeper. Grow Together.” It should communicate that beginners are welcome and show how reading leads into thoughtful conversation and shared growth.
+Build a responsive public landing site for New Book Club, an online youth reading community under NEX Egypt, with the positioning “Read More. Think Deeper. Grow Together.” It should communicate that beginners are welcome and show how reading leads into thoughtful conversation and shared growth. Use “New Book Club” as the public website name and keep NEX Egypt as the parent organization.
 
 ## User-requested content
 
