@@ -24,9 +24,11 @@ Build a responsive public landing site for New Book Club, an online youth readin
 - Arabic uses correct RTL direction; English uses LTR. Layout remains responsive and readable on phone and desktop.
 - Purple is the signature identity cue, with accessible contrast, warm editorial styling, and a distinct club wordmark/mark.
 - Navigation links scroll to meaningful sections; buttons communicate their destination.
-- The live application alternatives are the supplied Google Form and WhatsApp/Facebook community links; use them exactly. Do not pretend a website-native submission is live until its secure backend is enabled and tested.
-- Website-native registration and forum posting involve personal data, including phone, email, and age fields from the supplied form, and the form includes school-age categories. Before accepting submissions, confirm guardian/minor consent handling, a privacy notice and data-retention policy, and who may access/export/delete registrations.
-- Admin access should use authenticated identities and an exact email allowlist; do not build a shared password or expose admin features to unauthenticated visitors. The identity provider must be confirmed; Manus OAuth is the platform default when no provider is specified.
+- Keep the supplied Google Form as a separate alternative, alongside separate Facebook and WhatsApp community links and WhatsApp support.
+- Website-native registration is enabled only for adults aged 18 or older. The form mirrors the supplied questions, accepts submissions through server-side validation, and records applications as pending review.
+- Application data is private to the exact server-checked admin allowlist. Rejected/incomplete applications are scheduled for deletion 90 days after decision; accepted records are scheduled for deletion 90 days after membership end. Admins can delete records immediately. Expired records are purged on subsequent registration/admin requests.
+- Admin authentication uses Manus OAuth. The only authorized addresses are the three values in the server-only allowlist; addresses are not published on the site. Admins can review applications, manage member status, edit public page text/books/links through the CMS, and moderate/delete forum posts.
+- Forum access requires Manus sign-in with the same email on an accepted, active application. New posts are held pending moderation and are not public until approved. Text-only posts; no uploads, comments, or member directory are enabled.
 
 ## Launch content defaults
 
@@ -35,5 +37,5 @@ Build a responsive public landing site for New Book Club, an online youth readin
 
 ## Platform constraints
 
-- The current public landing page is static, with server and managed database disabled. The requested internal registration, admin CMS, and forum require a server and persistent database. These managed capabilities are one-way enablements; development and publication share the same database, and the platform does not provide a separate staging database or point-in-time recovery. Enable them only after the owner confirms.
-- Single route at `/`; route manifest must match implemented pages.
+- Managed server and database are enabled with the owner's explicit approval. Development and publication share the same database; there is no separate staging database or point-in-time recovery.
+- Implemented routes: `/`, `/register`, `/forum`, `/admin`.

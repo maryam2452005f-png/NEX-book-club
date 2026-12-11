@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { trpc } from "@/lib/trpc";
 import {
   ArrowDown,
   ArrowUpLeft,
@@ -135,10 +136,11 @@ const content = {
     joinKicker: "Your next chapter starts with NEX",
     joinTitle: "There’s a seat in the circle for you.",
     joinBody: "First-time reader or longtime book lover—come read, think, and grow with us. Choose the Google Form to register, or join the community spaces.",
-    nativeRegister: "Register on this website · coming soon",
+    nativeRegister: "Register on this website",
     formRegister: "Register through Google Forms",
     facebookGroup: "Facebook group",
     whatsappCommunity: "WhatsApp community",
+    forumLink: "Member forum",
     joinNote: "Website registration is being prepared; the Google Form is available now.",
     supportLabel: "WhatsApp technical support",
     backTop: "Back to top",
@@ -247,10 +249,11 @@ const content = {
     joinKicker: "فصلك الجاي يبدأ مع NEX",
     joinTitle: "في مكان ليك وسط الدائرة.",
     joinBody: "سواء دي أول مرة تقرأ أو بتحب الكتب من زمان—تعالى نقرأ ونفكر ونتطور سوا. اختار التسجيل من Google Forms أو انضم لمساحات المجتمع.",
-    nativeRegister: "التسجيل من الموقع · قريبًا",
+    nativeRegister: "التسجيل من داخل الموقع",
     formRegister: "التسجيل عبر Google Forms",
     facebookGroup: "جروب فيسبوك",
     whatsappCommunity: "كوميونيتي واتساب",
+    forumLink: "منتدى الأعضاء",
     joinNote: "التسجيل من داخل الموقع قيد التجهيز؛ نموذج Google متاح الآن.",
     supportLabel: "الدعم الفني عبر واتساب",
     backTop: "ارجع لفوق",
@@ -287,7 +290,19 @@ function SectionHeading({ kicker, title, body, align = "start" }: { kicker: stri
 export default function Home() {
   const [lang, setLang] = useState<Language>("ar");
   const [menuOpen, setMenuOpen] = useState(false);
-  const t = content[lang];
+  const savedContent = trpc.content.publicValues.useQuery();
+  let cms: Record<string, any> = {};
+  try { cms = JSON.parse(savedContent.data?.homepage ?? "{}"); } catch { cms = {}; }
+  const base = content[lang];
+  const t = { ...base,
+    heroBody: cms[lang === "ar" ? "heroBodyAr" : "heroBodyEn"] || base.heroBody,
+    joinBody: cms[lang === "ar" ? "joinBodyAr" : "joinBodyEn"] || base.joinBody,
+  };
+  const shortlist = Array.isArray(cms.books) && cms.books.length ? cms.books : t.shortlist;
+  const googleLink = cms.googleFormLink || "https://docs.google.com/forms/d/e/1FAIpQLSczuUMQ77veGOb9-3xt29JE0HMOHChS94WlzjNE78X93qTnSw/viewform?usp=preview";
+  const facebookLink = cms.facebookLink || "https://www.facebook.com/share/g/1LBWueFC1D/";
+  const whatsappLink = cms.whatsappLink || "https://chat.whatsapp.com/EoVWRzUolRrCLqIbKz3B48";
+  const supportLink = cms.supportLink || "https://wa.me/201099020981";
   const isArabic = lang === "ar";
   const DirectionArrow = isArabic ? ArrowUpLeft : ArrowUpRight;
 
@@ -386,7 +401,7 @@ export default function Home() {
             <span className="shortlist-stamp"><BookMarked size={15} />{t.shortlistLabel}</span>
           </div>
           <div className="book-grid">
-            {t.shortlist.map((book, i) => <article className={`book-card book-card-${i + 1}`} key={book.title}>
+            {shortlist.map((book: any, i: number) => <article className={`book-card book-card-${i + 1}`} key={book.title}>
               <div className="book-card-top"><span className="book-index">0{i + 1}</span><span className="book-tag">{book.tag}</span></div>
               <div className="book-cover" aria-hidden="true"><div className="cover-spine" /><span className="cover-orbit cover-orbit-one" /><span className="cover-orbit cover-orbit-two" /><span className="cover-title">{book.arabic}</span><span className="cover-mark">✳</span></div>
               <div className="book-card-copy"><p className="book-author">{book.author}</p><h3>{book.title}</h3><p className="book-arabic-title">{book.arabic}</p><p className="book-note">{book.note}</p><div className="discussion-prompt"><Quote size={15} /><span>{book.prompt}</span></div></div>
@@ -448,18 +463,19 @@ export default function Home() {
             <h2>{t.joinTitle}</h2>
             <p className="join-body">{t.joinBody}</p>
             <div className="join-actions">
-              <button className="join-link join-link-disabled" type="button" disabled><span className="status-dot" />{t.nativeRegister}</button>
-              <a className="join-link join-link-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSczuUMQ77veGOb9-3xt29JE0HMOHChS94WlzjNE78X93qTnSw/viewform?usp=preview" target="_blank" rel="noopener noreferrer"><NotebookPen size={16} />{t.formRegister}<ArrowUpRight size={14} /></a>
-              <a className="join-link" href="https://www.facebook.com/share/g/1LBWueFC1D/" target="_blank" rel="noopener noreferrer"><Users size={16} />{t.facebookGroup}<ArrowUpRight size={14} /></a>
-              <a className="join-link" href="https://chat.whatsapp.com/EoVWRzUolRrCLqIbKz3B48" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />{t.whatsappCommunity}<ArrowUpRight size={14} /></a>
+              <a className="join-link join-link-primary" href="/register"><NotebookPen size={16} />{t.nativeRegister}<ArrowUpRight size={14} /></a>
+              <a className="join-link join-link-primary" href={googleLink} target="_blank" rel="noopener noreferrer"><NotebookPen size={16} />{t.formRegister}<ArrowUpRight size={14} /></a>
+              <a className="join-link" href={facebookLink} target="_blank" rel="noopener noreferrer"><Users size={16} />{t.facebookGroup}<ArrowUpRight size={14} /></a>
+              <a className="join-link" href={whatsappLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />{t.whatsappCommunity}<ArrowUpRight size={14} /></a>
+              <a className="join-link" href="/forum"><MessageCircle size={16} />{t.forumLink}<ArrowUpRight size={14} /></a>
             </div>
-            <p className="join-note">{t.joinNote}</p>
+            <p className="join-note">{isArabic ? "يمكنك التسجيل هنا أو عبر Google Forms بشكل منفصل." : "Register here or use the separate Google Forms option."}</p>
           </div>
           <div className="join-corner-mark"><BrandMark /><span>NEX<br />READERS<br />CLUB</span></div>
         </section>
       </main>
 
-      <a className="support-fab" href="https://wa.me/201099020981" target="_blank" rel="noopener noreferrer" aria-label={t.supportLabel} title={t.supportLabel}>
+      <a className="support-fab" href={supportLink} target="_blank" rel="noopener noreferrer" aria-label={t.supportLabel} title={t.supportLabel}>
         <MessageCircle size={23} strokeWidth={2} />
         <span className="support-tooltip">{t.supportLabel}</span>
       </a>
@@ -469,6 +485,7 @@ export default function Home() {
         <div className="footer-center"><p>{t.footerLine}</p><strong>{t.footerNote}</strong></div>
         <a className="back-top" href="#top">{t.backTop}<ArrowUpLeft size={16} className={isArabic ? "" : "flip-arrow"} /></a>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} NEX Egypt · New Book Club</span><span>{isArabic ? "فصل جديد، كل يوم." : "A new chapter, every day."}</span></div>
+        <a className="footer-admin-link" href="/admin">{isArabic ? "إدارة الموقع" : "Site admin"}</a>
       </footer>
     </div>
   );

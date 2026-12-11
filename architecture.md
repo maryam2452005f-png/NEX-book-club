@@ -2,7 +2,7 @@
 
 ## Product architecture
 
-A public, bilingual (Arabic/English) one-page React site served by the initialized Vite static runtime on port 3000. No login, database, server-side form handling, or private member data is needed for this launch landing page. Sections are composed as small, typed React components in the existing `client/src/pages/Home.tsx`; shared translation strings live alongside the page to keep the two-language experience synchronized. Language selection is a client-side state toggle and sets the document direction and language. The application remains a single route (`/`) with a machine-readable route manifest at `client/public/manus-routes.json`.
+A bilingual (Arabic/English) React site served by Vite and an Express/tRPC server on port 3000. Managed MySQL stores private member applications, editable public content, and forum posts. Manus OAuth identifies signed-in users; admin procedures enforce a server-only exact email allowlist. Native applications are adult-only (18+); accepted members authenticate with the email on their application before accessing the text forum. Main routes are `/`, `/register`, `/forum`, and `/admin`, recorded in `client/public/manus-routes.json`. The landing page loads editable text, book shortlist and joining/support links from `site_content` with safe in-code defaults.
 
 ## Design direction
 
@@ -22,4 +22,4 @@ The confirmed brief asks for a clear purple brand cue and an encouraging youth c
 
 ## Key page sections
 
-Sticky compact navigation; hero and bilingual CTA; club purpose/benefits; four-step monthly rhythm; first-cycle book shortlist and an example four-week plan; club activities; participant groups and management responsibilities; recognition; and a final application CTA marked as coming soon until the real Google Form or WhatsApp destination is provided.
+Sticky compact navigation; hero and bilingual CTA; club purpose/benefits; four-step monthly rhythm; first-cycle book shortlist and an example four-week plan; club activities; participant groups and management responsibilities; recognition; separate registration options; a member forum; and admin-only CMS/application/moderation views. Applications are never returned to public procedures. Database migration `0001_club_features.sql` adds tables for applications, CMS values and moderated forum posts.

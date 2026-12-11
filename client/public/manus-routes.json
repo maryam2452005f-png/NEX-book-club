@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"New Book Club"}]}
+{"routes":[{"path":"/","title":"New Book Club"},{"path":"/register","title":"New Book Club Registration"},{"path":"/forum","title":"New Book Club Member Forum"},{"path":"/admin","title":"New Book Club Admin"}]}
