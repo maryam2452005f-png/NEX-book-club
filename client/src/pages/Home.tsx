@@ -46,7 +46,7 @@ const content = {
     heroPrimary: "Find your next chapter",
     heroSecondary: "Explore the club",
     heroFoot: "No reading experience needed. Just bring your curiosity.",
-    heroImageAlt: "An open book and a lilac arch in a warm editorial collage",
+    heroImageAlt: "NEX Book Club circular logo with an open book and purple details",
     facts: [
       { big: "01", small: "shared book / month" },
       { big: "01", small: "weekly discussion" },
@@ -159,7 +159,7 @@ const content = {
     heroPrimary: "ابدأ فصلَك الجاي",
     heroSecondary: "اكتشف النادي",
     heroFoot: "مش لازم تكون قارئ محترف—ابدأ من صفحة.",
-    heroImageAlt: "كتاب مفتوح وقوس بلون الليلك في لوحة أدبية دافئة",
+    heroImageAlt: "الشعار الدائري لنادي NEX Book Club مع كتاب مفتوح وتفاصيل بنفسجية",
     facts: [
       { big: "01", small: "كتاب مشترك كل شهر" },
       { big: "01", small: "مناقشة كل أسبوع" },
@@ -357,7 +357,7 @@ export default function Home() {
           </div>
           <div className="hero-visual" aria-label={t.heroImageAlt}>
             <div className="hero-visual-wash" />
-            <img src="/manus-storage/public/async-images/PycyoeR2poW6LHFk0Xb5Sg/image-1.webp" alt={t.heroImageAlt} />
+            <img src="/new-book-club-logo.webp" alt={t.heroImageAlt} />
             <div className="image-stamp"><span className="stamp-small">NEX EGYPT</span><span>BOOK<br />CLUB</span><span className="stamp-asterisk">✳</span></div>
             <div className="floating-note"><Quote size={17} /><span>{isArabic ? "كل كتاب يفتح باب." : "Every book opens a door."}</span></div>
             <div className="hero-visual-caption"><span>01 / 04</span><span>{isArabic ? "فصل جديد كل شهر" : "A new chapter, every month"}</span></div>

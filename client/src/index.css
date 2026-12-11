@@ -82,9 +82,10 @@ button { color: inherit; }
 .is-arabic .text-link:hover span { transform: translateX(-4px); }
 .hero-foot { display: flex; align-items: center; gap: 8px; margin: 25px 0 0; color: #897e8c; font-size: 11px; }
 .tiny-star { color: var(--coral); font-size: 14px; }
-.hero-visual { position: relative; isolation: isolate; min-height: 453px; aspect-ratio: 1 / 1.02; border-radius: 49% 49% 15px 15px / 44% 44% 15px 15px; background: #eee1f8; }
+.hero-visual { position: relative; isolation: isolate; min-height: 453px; aspect-ratio: 1 / 1; border-radius: 50%; background: #eee1f8; }
 .hero-visual-wash { position: absolute; inset: -15px -18px 18px 15px; z-index: -1; border: 1px solid #c7acd9; border-radius: inherit; transform: rotate(2.5deg); }
-.hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: 58% center; mix-blend-mode: multiply; }
+.hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: contain; object-position: center; mix-blend-mode: normal; }
+.hero-visual .image-stamp, .hero-visual .floating-note, .hero-visual-caption { display: none; }
 .image-stamp { position: absolute; top: 42px; inset-inline-start: -22px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 98px; height: 98px; padding-inline: 17px; border-radius: 50%; background: var(--violet); color: white; box-shadow: 0 7px 22px #3d18543b; transform: rotate(-10deg); font: 800 9px/1.2 "DM Sans", sans-serif; letter-spacing: .13em; }
 .stamp-small { margin-bottom: 7px; font-size: 8px; opacity: .7; }
 .stamp-asterisk { position: absolute; bottom: 15px; inset-inline-end: 16px; color: #e0c9f8; font-size: 15px; }
@@ -372,9 +373,9 @@ button { color: inherit; }
   .hero-actions { gap: 17px; }
   .button { min-height: 48px; padding-inline: 16px; font-size: 11px; }
   .hero-foot { margin-top: 18px; font-size: 10px; }
-  .hero-visual { width: min(100%, 390px); min-height: 0; margin-inline: auto; aspect-ratio: 1 / .91; border-radius: 46% 46% 12px 12px / 40% 40% 12px 12px; }
+  .hero-visual { width: min(100%, 390px); min-height: 0; margin-inline: auto; aspect-ratio: 1 / 1; border-radius: 50%; }
   .hero-visual-wash { inset: -9px -8px 9px 8px; }
-  .hero-visual img { object-position: 56% center; }
+  .hero-visual img { object-position: center; }
   .image-stamp { top: 24px; inset-inline-start: -8px; width: 70px; height: 70px; }
   .floating-note { inset-inline-end: -5px; top: 50%; }
   .hero-vertical-word { display: none; }
