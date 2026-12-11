@@ -13,7 +13,10 @@ Build a responsive public landing site for New Book Club, an online youth readin
 - Describe management roles: Club Leader, Vice Leader, Reading Coordinator, Discussion Moderator, Community Manager, Content Creator, Graphic Designer, PR Coordinator, and Event Organizer.
 - Outline a first-month plan, recommend suitable first-cycle titles, and distinguish proposed recommendations from a final member-approved selection.
 - Mention certificates/recognition for active members and the management team based on contributions and completed responsibilities.
-- Include a prominent route toward membership/application information.
+- Include a prominent route toward membership/application information. The owner supplied the live Google Form, Facebook group, WhatsApp community, and technical-support WhatsApp number; show each destination separately.
+- Add a website-native registration form matching the supplied Google Form, plus the Google Form as an alternate registration route.
+- Add a scientific/learning discussion forum and an admin area that lets authorized admins edit site content and manage registrations/forum posts without code changes.
+- The intended website admin email allowlist is muhammedeldesouki@gmail.com, nex.egypt@gmail.com, and auvenza1egypt@gmail.com. Do not expose these addresses publicly.
 
 ## Experience requirements
 
@@ -21,7 +24,9 @@ Build a responsive public landing site for New Book Club, an online youth readin
 - Arabic uses correct RTL direction; English uses LTR. Layout remains responsive and readable on phone and desktop.
 - Purple is the signature identity cue, with accessible contrast, warm editorial styling, and a distinct club wordmark/mark.
 - Navigation links scroll to meaningful sections; buttons communicate their destination.
-- The application channel was not supplied. Do not invent a Google Form, WhatsApp group, email address, or assert that a submission was saved. Keep the application CTA clearly labeled as opening soon, and leave the destination easy to configure once the club provides it.
+- The live application alternatives are the supplied Google Form and WhatsApp/Facebook community links; use them exactly. Do not pretend a website-native submission is live until its secure backend is enabled and tested.
+- Website-native registration and forum posting involve personal data, including phone, email, and age fields from the supplied form, and the form includes school-age categories. Before accepting submissions, confirm guardian/minor consent handling, a privacy notice and data-retention policy, and who may access/export/delete registrations.
+- Admin access should use authenticated identities and an exact email allowlist; do not build a shared password or expose admin features to unauthenticated visitors. The identity provider must be confirmed; Manus OAuth is the platform default when no provider is specified.
 
 ## Launch content defaults
 
@@ -30,5 +35,5 @@ Build a responsive public landing site for New Book Club, an online youth readin
 
 ## Platform constraints
 
-- Static public landing page; no login, database, or server-backed membership processing is required or enabled.
+- The current public landing page is static, with server and managed database disabled. The requested internal registration, admin CMS, and forum require a server and persistent database. These managed capabilities are one-way enablements; development and publication share the same database, and the platform does not provide a separate staging database or point-in-time recovery. Enable them only after the owner confirms.
 - Single route at `/`; route manifest must match implemented pages.

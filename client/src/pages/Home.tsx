@@ -134,9 +134,13 @@ const content = {
     badge1: "Member participation", badge2: "Management team recognition",
     joinKicker: "Your next chapter starts with NEX",
     joinTitle: "There’s a seat in the circle for you.",
-    joinBody: "First-time reader or longtime book lover—come read, think, and grow with us. The membership application link will be shared here when the first intake opens.",
-    joinButton: "Applications opening soon",
-    joinNote: "The club team is preparing the first registration form. No application is being collected on this page yet.",
+    joinBody: "First-time reader or longtime book lover—come read, think, and grow with us. Choose the Google Form to register, or join the community spaces.",
+    nativeRegister: "Register on this website · coming soon",
+    formRegister: "Register through Google Forms",
+    facebookGroup: "Facebook group",
+    whatsappCommunity: "WhatsApp community",
+    joinNote: "Website registration is being prepared; the Google Form is available now.",
+    supportLabel: "WhatsApp technical support",
     backTop: "Back to top",
     footerLine: "A youth reading community by NEX Egypt.",
     footerNote: "Read More. Think Deeper. Grow Together.",
@@ -242,9 +246,13 @@ const content = {
     badge1: "شهادات مشاركة للأعضاء", badge2: "تقدير خاص لفريق الإدارة",
     joinKicker: "فصلك الجاي يبدأ مع NEX",
     joinTitle: "في مكان ليك وسط الدائرة.",
-    joinBody: "سواء دي أول مرة تقرأ أو بتحب الكتب من زمان—تعالى نقرأ ونفكر ونتطور سوا. هتلاقي رابط التقديم هنا أول ما باب العضوية يفتح.",
-    joinButton: "التقديم هيفتح قريبًا",
-    joinNote: "فريق النادي بيجهز استمارة التسجيل الأولى. الصفحة دي لسه مش بتستقبل أي طلبات.",
+    joinBody: "سواء دي أول مرة تقرأ أو بتحب الكتب من زمان—تعالى نقرأ ونفكر ونتطور سوا. اختار التسجيل من Google Forms أو انضم لمساحات المجتمع.",
+    nativeRegister: "التسجيل من الموقع · قريبًا",
+    formRegister: "التسجيل عبر Google Forms",
+    facebookGroup: "جروب فيسبوك",
+    whatsappCommunity: "كوميونيتي واتساب",
+    joinNote: "التسجيل من داخل الموقع قيد التجهيز؛ نموذج Google متاح الآن.",
+    supportLabel: "الدعم الفني عبر واتساب",
     backTop: "ارجع لفوق",
     footerLine: "مجتمع قرائي شبابي من NEX Egypt.",
     footerNote: "اقرأ أكتر. فكّر أعمق. كبر معانا.",
@@ -435,10 +443,26 @@ export default function Home() {
 
         <section id="join" className="join-section section-wrap">
           <div className="join-pattern" aria-hidden="true"><span>READ</span><span>THINK</span><span>GROW</span><span>READ</span><span>THINK</span><span>GROW</span></div>
-          <div className="join-content"><p className="join-kicker"><span>✳</span>{t.joinKicker}</p><h2>{t.joinTitle}</h2><p className="join-body">{t.joinBody}</p><div className="join-status"><span className="status-dot" /><span>{t.joinButton}</span><ArrowDown size={17} /></div><p className="join-note">{t.joinNote}</p></div>
+          <div className="join-content">
+            <p className="join-kicker"><span>✳</span>{t.joinKicker}</p>
+            <h2>{t.joinTitle}</h2>
+            <p className="join-body">{t.joinBody}</p>
+            <div className="join-actions">
+              <button className="join-link join-link-disabled" type="button" disabled><span className="status-dot" />{t.nativeRegister}</button>
+              <a className="join-link join-link-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSczuUMQ77veGOb9-3xt29JE0HMOHChS94WlzjNE78X93qTnSw/viewform?usp=preview" target="_blank" rel="noopener noreferrer"><NotebookPen size={16} />{t.formRegister}<ArrowUpRight size={14} /></a>
+              <a className="join-link" href="https://www.facebook.com/share/g/1LBWueFC1D/" target="_blank" rel="noopener noreferrer"><Users size={16} />{t.facebookGroup}<ArrowUpRight size={14} /></a>
+              <a className="join-link" href="https://chat.whatsapp.com/EoVWRzUolRrCLqIbKz3B48" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />{t.whatsappCommunity}<ArrowUpRight size={14} /></a>
+            </div>
+            <p className="join-note">{t.joinNote}</p>
+          </div>
           <div className="join-corner-mark"><BrandMark /><span>NEX<br />READERS<br />CLUB</span></div>
         </section>
       </main>
+
+      <a className="support-fab" href="https://wa.me/201099020981" target="_blank" rel="noopener noreferrer" aria-label={t.supportLabel} title={t.supportLabel}>
+        <MessageCircle size={23} strokeWidth={2} />
+        <span className="support-tooltip">{t.supportLabel}</span>
+      </a>
 
       <footer className="site-footer section-wrap">
         <a className="brand footer-brand" href="#top"><BrandMark /><span className="brand-text"><strong>NEW</strong><span>BOOK CLUB</span></span></a>
